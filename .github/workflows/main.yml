@@ -1,8 +1,8 @@
-name: Build APNA PAY Demo APK
+name: Build APNA PAY APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
 permissions:
   contents: read
 jobs:
@@ -16,20 +16,11 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.24.5'
           channel: stable
-      - name: Create Android platform files if missing
-        run: |
-          if [ ! -d android ]; then
-            flutter create --project-name apna_pay --platforms=android --org com.apnapay.app .
-          fi
-      - name: Install Flutter dependencies
-        run: flutter pub get
-      - name: Generate Android launcher icons
-        run: dart run flutter_launcher_icons
-      - name: Build release APK
-        run: flutter build apk --release
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
-          name: apna-pay-demo-apk
+          name: APNA-PAY-Complete-Red-Demo
           path: build/app/outputs/flutter-apk/app-release.apk
